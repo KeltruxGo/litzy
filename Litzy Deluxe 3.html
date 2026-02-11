@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Litzy Deluxe 💖🍓</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff7eb3,#ffcce6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  max-width:420px;
+  animation: aparecer 1.5s ease;
+}
+
+h1{color:#ff2e93;}
+p{font-size:18px;}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:12px;
+  background:#ff2e93;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{transform:scale(1.1);}
+
+.flotante{
+  position:absolute;
+  animation: subir 5s linear infinite;
+}
+
+@keyframes subir{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-900px);opacity:0;}
+}
+
+@keyframes aparecer{
+  from{opacity:0;transform:scale(0.5);}
+  to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Litzy 🍓💖</h1>
+  <p>Hoy celebramos otro mes juntos… y tengo algo especial para ti ✨</p>
+  <button onclick="mensaje()">Descúbrelo ❤️</button>
+</div>
+
+<script>
+
+function mensaje(){
+document.querySelector(".card").innerHTML=
+"<h1>¡Feliz otro mes juntos mi amor! 🌹🍓</h1>"+
+"<p>Desde que empezamos esta historia, todo se volvió más bonito 💖<br><br>"+
+"Cada risa contigo, cada momento, cada locura y cada sueño que compartimos… "+
+"han hecho que mi mundo tenga más color y más felicidad ✨<br><br>"+
+"Me encanta nuestra historia, porque no solo somos pareja… "+
+"somos compañeros, mejores amigos y dos corazones que decidieron caminar juntos 💑<br><br>"+
+"Litzy, te adoro demasiado, te amo con todo mi corazón ❤️<br><br>"+
+"Y deseo seguir creando recuerdos contigo… "+
+"riendo, abrazándonos y amándonos por un millón de años más 💞<br><br>"+
+"Con todo mi amor… Keller 💌</p>";
+}
+
+function crearElemento(){
+  const e=document.createElement("div");
+  e.classList.add("flotante");
+  e.innerHTML=Math.random()>0.5?"💗":"🍓";
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(18+Math.random()*35)+"px";
+  document.body.appendChild(e);
+  setTimeout(()=>{e.remove();},5000);
+}
+
+setInterval(crearElemento,350);
+
+</script>
+
+</body>
+</html>
